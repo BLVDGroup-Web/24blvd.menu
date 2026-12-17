@@ -499,7 +499,7 @@ body::before{background:#09090B!important}
 .top .sw a:hover i,.top .sw a:focus-visible i,.top .sw a.on i{color:#F6F0E6}
 .top .sw a:focus-visible{outline-color:#F3E8DE}
 
-/* restaurant cards: 3 per row (phones keep 2) */
+/* restaurant cards: 3 per row */
 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;--u:clamp(.6,(100vw - 72px)/700px,1.75)}
 .tabs .ph{aspect-ratio:16/10}
 @media (max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;--u:clamp(.55,(100vw - 32px)/390px,1.1)}.tabs .ph{aspect-ratio:1/1}}
@@ -516,6 +516,12 @@ body::before{background:#09090B!important}
 
 /* featured photos: show the whole photo (no zoomed-in crop) */
 .feat .fp img{max-height:80vh!important;width:auto!important;max-width:100%;object-fit:contain;margin:0 auto}
+/* phones: 3 restaurant cards per row */
+@media (max-width:760px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;--u:clamp(.4,(100vw - 32px)/540px,1.1)}
+.tabs .ph{aspect-ratio:5/4;padding:8px}
+.tabs .wt{padding:7px 8px 9px;gap:4px}
+.tabs .tag{font-size:9px;letter-spacing:.04em;line-height:1.25}
+.tabs .wp{padding:7px 8px;font-size:10px}}
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <div class="top"><div class="bar"><a class="gohome" href="./" aria-label="Back to the main menu page"><span aria-hidden="true">←</span></a><nav class="sw" aria-label="Menu"><a href="drinks.html">Drinks<i>/</i></a><a class="on" aria-current="page" href="food.html">Food<i>/</i></a></nav></div></div>
