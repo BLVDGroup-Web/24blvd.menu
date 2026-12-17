@@ -178,6 +178,15 @@ body::before{background:#09090B!important}
 #sake img.bph{width:30px;height:88px;object-fit:contain;margin-top:4px}
 #japanese .jpx .nm{white-space:normal}
 @media (max-width:400px){#japanese .jpx .blk{--cw:52px}}
+
+/* back-to-top arrow (bottom right, shows after scrolling) */
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid #F3E8DE;background:#09090B;color:#F3E8DE;font:500 22px/1 Archivo,'Helvetica Neue',Arial,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,background .2s,color .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover,.totop:focus-visible{background:#F3E8DE;color:#09090B;outline:none}
+.totop span{transition:transform .2s}
+.totop:hover span{transform:translateY(-3px)}
+@media (min-width:900px){.totop{right:calc(28px + env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+@media print{.totop{display:none}}
 </style></head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -954,5 +963,7 @@ document.addEventListener("keydown", key);
 setTimeout(() => { pop.classList.add("on"); pop.querySelector(".xe-more").focus({ preventScroll: true }); }, 1000);
 })();
 </script>
+<button class="totop" type="button" aria-label="Back to the top"><span aria-hidden="true">↑</span></button>
+<script>(function(){var b=document.querySelector('.totop');if(!b)return;function t(){b.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>600)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo(0,0)})})();</script>
 </body>
 </html>
