@@ -564,9 +564,9 @@ let lenis=null;
 const go=y=>scrollTo({top:y});
 const cards=[...document.querySelectorAll('.tabs button')],hero=document.querySelector('.hero0');let homeY=0,inside=false;
 const SL={beso:'besobeso',thai:'notinbangkok',mama:'mamadonna'},slug=k=>SL[k]||k,unslug=h=>Object.keys(SL).find(k=>SL[k]===h)||h;
-function route(){const k=unslug(location.hash.slice(1)),all=k==='all',c=cards.find(c=>c.dataset.k===k);document.querySelectorAll('.catnav a').forEach(a=>a.classList.toggle('on',(all||c)?a.dataset.k===k:false));{const nv=document.querySelector('.catnav'),on=nv.querySelector('a.on');nv.scrollTo({left:on?Math.max(0,on.offsetLeft-parseFloat(getComputedStyle(nv).paddingLeft)):0,behavior:'smooth'})}
- cards.forEach(x=>document.getElementById('m-'+x.dataset.k).hidden=all?false:!(c&&x===c));
- if(c||all){if(!document.body.classList.contains('out'))homeY=scrollY;document.body.classList.add('out');document.title=(all?'All menus':(c.querySelector('img')?.alt||c.querySelector('.tl').getAttribute('aria-label')))+' · 24 BLVD Food';scrollTo(0,0)}
+function route(){const k=unslug(location.hash.slice(1)),c=cards.find(c=>c.dataset.k===k),all=!c;document.querySelectorAll('.catnav a').forEach(a=>a.classList.toggle('on',a.dataset.k===(c?k:'all')));{const nv=document.querySelector('.catnav'),on=nv.querySelector('a.on');nv.scrollTo({left:on?Math.max(0,on.offsetLeft-parseFloat(getComputedStyle(nv).paddingLeft)):0,behavior:'smooth'})}
+ cards.forEach(x=>document.getElementById('m-'+x.dataset.k).hidden=all?false:x!==c);
+ if(c){if(!document.body.classList.contains('out'))homeY=scrollY;document.body.classList.add('out');document.title=(c.querySelector('img')?.alt||c.querySelector('.tl').getAttribute('aria-label'))+' · 24 BLVD Food';scrollTo(0,0)}
  else{const was=document.body.classList.contains('out');document.body.classList.remove('out');document.title='Food · 24 BLVD';if(was)scrollTo(0,homeY)}}
 cards.forEach(c=>c.onclick=()=>{inside=true;location.hash=slug(c.dataset.k)});
 const cn=[...document.querySelectorAll('.catnav a')];cn.forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();if(document.body.classList.contains('out'))location.replace('#'+slug(a.dataset.k));else{inside=true;location.hash=slug(a.dataset.k)}}));
