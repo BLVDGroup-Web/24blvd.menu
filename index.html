@@ -115,7 +115,14 @@ window.addEventListener('load', function () { setTimeout(function () {
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>*{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>*{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* landing cards: photo panel on the right */
+.pick .ph{position:relative;overflow:hidden}
+.pick .ph .cimg{position:absolute;top:0;right:0;bottom:0;width:var(--iw,34%);height:100%;object-fit:cover;border-left:1px solid var(--K);transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:center}
+.pick .word{position:relative;z-index:1}
+.card:hover .cimg{transform:scale(1.04)}
+@media (max-width:760px){.pick .ph{min-height:180px}}
+@media (max-width:420px){.pick .ph{--iw:30%}}
+</style>
 </head>
 <body>
 <title>24 BLVD Menus</title>
@@ -219,12 +226,12 @@ body::before{background:#09090B!important}
 <main class="gut">
 <nav class="pick" aria-label="Menus">
   <a class="card" href="drinks.html">
-    <span class="ph"><span class="word">Drinks/</span></span>
+    <span class="ph"><img class="cimg" src="img/home-drinks.webp" alt="" width="640" height="800"><span class="word">Drinks/</span></span>
     <span class="wt"><em class="tag">[ 24 Courtyard Bar ]</em></span>
     <span class="wp">View drinks <i aria-hidden="true">→</i></span>
   </a>
   <a class="card" href="food.html">
-    <span class="ph"><span class="word">Food/</span></span>
+    <span class="ph"><img class="cimg" src="img/home-food.webp" alt="" width="640" height="800"><span class="word">Food/</span></span>
     <span class="wt"><em class="tag">[ All restaurants ]</em></span>
     <span class="wp">View food <i aria-hidden="true">→</i></span>
   </a>
